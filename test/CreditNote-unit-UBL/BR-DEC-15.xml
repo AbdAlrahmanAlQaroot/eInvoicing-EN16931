@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    Licensed under European Union Public Licence (EUPL) version 1.2.
+
+-->
+<testSet xmlns="http://difi.no/xsd/vefa/validator/1.0" configuration="tc434-ubl-cn">
+	<assert>
+		<scope>BR-DEC-15</scope>
+	</assert>
+	<test>
+		<assert>
+			<description>Verify that the allowed maximum number of decimals for the Invoice total VAT amount in accounting currency is 2</description>
+			<success>BR-DEC-15</success>
+		</assert>
+		<CreditNote
+			xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+			xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+			xmlns="urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2">
+			<cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+			<cbc:TaxCurrencyCode>SEK</cbc:TaxCurrencyCode>
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="EUR">100.123</cbc:TaxAmount>
+			</cac:TaxTotal>
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="SEK">1001.12</cbc:TaxAmount>
+			</cac:TaxTotal>
+		</CreditNote>
+	</test>
+	<test>
+		<assert>
+			<description>Verify that the allowed maximum number of decimals for the Invoice total VAT amount in accounting currency is 2</description>
+			<success>BR-DEC-15</success>
+		</assert>
+		<CreditNote
+			xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+			xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+			xmlns="urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2">
+			<cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+			<cbc:TaxCurrencyCode>SEK</cbc:TaxCurrencyCode>
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="EUR">100.12</cbc:TaxAmount>
+			</cac:TaxTotal>
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="SEK">1001</cbc:TaxAmount>
+			</cac:TaxTotal>
+		</CreditNote>
+	</test>
+	<test>
+		<assert>
+			<description>Verify that the allowed maximum number of decimals for the Invoice total VAT amount in accounting currency is 2</description>
+			<success>BR-DEC-15</success>
+		</assert>
+		<CreditNote
+			xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+			xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+			xmlns="urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2">
+			<cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="EUR">100.123</cbc:TaxAmount>
+			</cac:TaxTotal>
+		</CreditNote>
+	</test>
+	<test>
+		<assert>
+			<description>Trigger error if the Invoice total VAT amount in accounting currency has more than 2 decimals</description>
+			<error>BR-DEC-15</error>
+		</assert>
+		<CreditNote
+			xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+			xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+			xmlns="urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2">
+			<cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+			<cbc:TaxCurrencyCode>SEK</cbc:TaxCurrencyCode>
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="EUR">100.12</cbc:TaxAmount>
+			</cac:TaxTotal>
+			<cac:TaxTotal>
+				<cbc:TaxAmount currencyID="SEK">1001.123</cbc:TaxAmount>
+			</cac:TaxTotal>
+		</CreditNote>
+	</test>
+</testSet>
